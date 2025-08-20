@@ -1,10 +1,12 @@
-{% extends "index.html" %}
+{% extends "base.html" %}
 
 {% block content %}
 <h2>Дневник программиста</h2>
 
 <form method="POST" action="/diary">
     <input type="text" name="title" placeholder="Заголовок" required>
+    <br><br>
+    <input type="text" name="subtitle" placeholder="Подзаголовок (не обязательно)">
     <br><br>
     <textarea name="content" placeholder="Текст записи" required></textarea>
     <br><br>
@@ -21,10 +23,15 @@
         </tr>
     </thead>
     <tbody>
-        {% for title, text in entries.items() %}
+        {% for note in entries %}
         <tr>
-            <td>{{ title }}</td>
-            <td>{{ text }}</td>
+            <td>
+                {{ note.title }}
+                {% if note.subtitle %}
+                <br><small>{{ note.subtitle }}</small>
+                {% endif %}
+            </td>
+            <td>{{ note.text }}</td>
         </tr>
         {% endfor %}
     </tbody>
